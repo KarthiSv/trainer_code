@@ -190,7 +190,7 @@ export function heron(){
  const ng0=neck.geometry;
  // tip: local beak tip; dir: beak direction angle (rad)
  g.pose=(tip,ang,open,flap,spread)=>{head.position.copy(tip);head.rotation.z=ang;lo.rotation.z=-open;const d=V(Math.cos(ang),Math.sin(ang),0);const H=tip.clone().addScaledVector(d,-.245);const B=V(.145,.655,0);
-  const dist=H.distanceTo(B),sl=ss(.47,.26,dist);
+  const dist=H.distanceTo(B),sl=(1-ss(.26,.47,dist))*ss(B.y-.10,B.y+.07,H.y);
   const p1=B.clone().lerp(H,.33).lerp(V(B.x+.085,B.y+.035,0),sl),p2=B.clone().lerp(H,.66).add(V(.02*(1-sl),.03*(1-sl),0)).lerp(V(lerp(B.x,H.x,.12),lerp(B.y,H.y,.5)+.115,0),sl),p3=H.clone().addScaledVector(d,-.05).add(V(-.01,.035,0));
   const c=new THREE.CatmullRomCurve3([B.clone().add(V(-.07,-.05,0)),B,p1,p2,p3,H,H.clone().addScaledVector(d,.035)],false,'centripetal');
   const n=cg(tube(c,k=>lerp(.074,.0225,Math.pow(k,.42)),90,26),1,(x,y)=>x*.75-y*.65);neck.geometry.dispose();neck.geometry=n;

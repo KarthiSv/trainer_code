@@ -33,7 +33,7 @@ const K=[
  [17.0,2050,mid(c2,c3,.24),-15,-5,-4,43,1,.016],
  [19.4,7000,c3.clone().add(V(0,150,0)),-10,-10,-2,45,1,.012],
  [21.25,8800,c3.clone().add(V(-250,650,0)),2,-12,0,47,1,.010],
- [22.9,14500,V(c3.x-300,YS+1700,c3.z),10,-3,2,48,1,.009],
+ [22.9,17000,V(c3.x+150,YS+2000,c3.z),10,-3,2,48,1,.009],
  [25.2,21000,V(F.x+2300,YS+3000,F.z),14,-1,0,46,1,.011],
  [28.6,31000,V(F.x+4300,YS+5200,F.z-3000),6,-5,-3,48,1.08,.007],
  [31.2,44000,V(F.x+4600,YS+7600,F.z-7000),-4,3,-1,48,1.1,.006],
@@ -108,7 +108,7 @@ export function makeUpdate(w,root){return t=>{
  for(const f of w.school)if(vis(f,t>9.5&&t<20.5)){const sc=ss(16.6,17.5,t);f.position.copy(f.p).add(V(-900+t*70+f.o*20+sc*1800*Math.sign(f.p.x-c2.x),sc*500+25*Math.sin(t+f.o),-sc*500));f.quaternion.copy(qFrom(V(f.p.x>c2.x||sc<.02?1:-1,.12,.1)));f.scale.setScalar(f.s);f.U.uPh.value=t*(8+sc*14)+f.o;f.U.uAmp.value=.06;f.U.uOpen.value=.05;}
  // trout + heron
  const H=w.heron;const st=EV.strike,lift=ss(st+.25,st+2.5,t);const tl=V(.38,(c3.y+190-F.y)/LH,0),t0=V(.30,1.02,0),t1=V(.60,.80,0),pre=ss(st-.42,st,t);
- let tip=t0.clone().lerp(tl,pre*pre),ang=lerp(-.85,-1.10,pre);if(t>st){tip=tl.clone().lerp(t1,lift);tip.x+=.05*Math.sin(lift*3.14);ang=lerp(-1.10,-.10,lift);}
+ let tip=t0.clone().lerp(tl,pre*pre),ang=lerp(-.85,-1.10,pre);if(t>st){tip=tl.clone().lerp(t1,lift);tip.x+=.13*Math.sin(lift*3.14);ang=lerp(-1.10,-.10,lift);}
  tip.y+=.008*Math.sin(t*2)*lift;ang+=.03*Math.sin(t*1.7)*lift;const alarm=ss(27.2,28.8,t);
  if(vis(H,t>17.8&&t<35)){H.position.copy(F);H.scale.setScalar(LH);const flap=lerp(.75,1.05,ss(st-.6,st,t))+.13*Math.sin(t*5.2)*ss(st,st+.6,t)*(1-ss(25,26,t)*.6)+alarm*(-.05+.30*Math.sin(t*9));H.pose(tip,ang,.10*(1-ss(st-.08,st+.05,t)*.35),flap,lerp(.72,1,Math.max(ss(st-.6,st,t)*.9,alarm)));}
  if(vis(w.trout,t>14.8&&t<35)){const m=w.trout,U=m.U;const a=-(1-ss(15.3,EV.minnow+.05,t))*1.05*LT;const p=c2.clone().addScaledVector(h3,a+.02*LT);let q=qT.clone();const dr=ss(17,20.5,t);p.add(V(0,30*Math.sin(t*1.2),0));

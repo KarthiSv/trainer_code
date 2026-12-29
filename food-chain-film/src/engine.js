@@ -102,7 +102,7 @@ export class Engine{
   vec3 aces(vec3 x){x*=.62;mat3 a=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);x=a*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.4329510)+.238081);return clamp(b*x,0.,1.);}
   void main(){vec2 u=vU;float wet=0.;
   if(uWet>0.){vec2 p=vec2(u.x*uAsp,u.y);vec2 o=vec2(0);for(int k=0;k<3;k++){float s=5.+float(k)*5.;vec2 q=p*vec2(s*1.6,s*.55)+vec2(float(k)*7.3,uT*(.5+.35*float(k)));vec2 i=floor(q),g=fract(q)-.5;vec2 r=h22(i+3.);g-=(r-.5)*vec2(.6,.5);float d=length(g*vec2(1.,.6+.5*r.x));float m=smoothstep(.3*r.y,.0,d);o+=g*m*.13;wet+=m;}
-   float sheet=smoothstep(.0,.9,uWet)*(fbm2(p*vec2(9.,3.)+vec2(0.,uT*3.))-.47);u+=(o+vec2(sheet*.07,sheet*.05))*uWet;}
+   float sheet=smoothstep(.0,.9,uWet)*(fbm2(p*vec2(9.,3.)+vec2(0.,uT*3.))-.47);u+=(o+vec2(sheet*.06,sheet*.028))*uWet;}
   vec2 q=vU-.5;float r2=dot(q*vec2(uAsp*1.4,1.),q*vec2(uAsp*1.4,1.));vec2 ca=q*r2*.006;
   vec3 c=vec3(texture2D(tA,u+ca).r,texture2D(tA,u).g,texture2D(tA,u-ca).b);c+=texture2D(tB,u).rgb*uBloom;
   if(uSteam>0.){vec2 p=vec2(u.x*uAsp,u.y)*1.5;float a1=fbm2(p*1.6+vec2(0.,-uT*1.3)),a2=fbm2(p*3.4+a1*1.8+vec2(uT*.3,-uT*2.1));float f=a1*.6+a2*.45;float k=smoothstep(1.02-uSteam*1.05,1.32-uSteam*1.05,f);c=mix(c,vec3(1.55,1.06,.66)*(.45+1.05*a2),k*.97);}
