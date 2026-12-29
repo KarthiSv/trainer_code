@@ -31,13 +31,13 @@ def put(n,t,g,pan=0,wet=.25,a=0,b=None,lo=35,hi=18000,fi=0,fo=0):
     if fo: x*=np.clip((len(x)/SR-q)/fo,0,1)
     add(x,t,g,pan,wet)
 kr=.22 if has('el-roar.mp3') else 1; kw=.5 if has('el-wade.mp3') else 1; ks=.35 if has('el-sip.mp3') else 1; ku=.55 if has('riser.mp3') else 1
-put('underwater.mp3',0,.14,-.3,.2,48,64.5,lo=90,fi=1,fo=3); put('underwater.mp3',13.5,.17,.3,.2,6,15.2,lo=90,fi=3,fo=.4)
-put('deepwhoosh.wav',EV['cell']-.97,.10); put('bubbles.mp3',EV['flea']-1.14,.16); put('bubbles.mp3',EV['minnow']-1.14,.30); put('impact-sub-drop.mp3',EV['minnow'],.16)
-put('impact-sub-drop.mp3',EV['strike'],.20,0,.2,0,1.6,fo=1); put('deepwhoosh.wav',EV['breach']-.97,.22)
-put('wind.mp3',22.5,.13,0,.3,2,14.2,lo=90,fi=.3,fo=1.2)
-for t,g,p in((23.55,.05,.4),(24.35,.035,.2),(25.1,.025,.5)): put('water-drop.mp3',t,g,p,.6,0,1.3)
-put('el-wade.mp3',24.75,.34,.35,.35); put('el-roar.mp3',27.95,.50,.2,.45)
-put('riser.mp3',EV['wipe']-3.6,.20,0,.3,lo=45); put('impact-sub-drop.mp3',EV['wipe']+.1,.14,0,.3); put('el-sip.mp3',EV['sip']-.76,.16,0,.2,lo=150)
+put('underwater.mp3',0,1.0,-.3,.2,48,64.5,lo=90,fi=1,fo=3); put('underwater.mp3',13.5,1.1,.3,.2,6,15.2,lo=90,fi=3,fo=.4)
+put('deepwhoosh.wav',EV['cell']-.97,.35); put('bubbles.mp3',EV['flea']-1.14,.5); put('bubbles.mp3',EV['minnow']-1.14,.85); put('impact-sub-drop.mp3',EV['minnow'],.4)
+put('impact-sub-drop.mp3',EV['strike'],.5,0,.2,0,1.6,fo=1); put('deepwhoosh.wav',EV['breach']-.97,.6)
+put('wind.mp3',22.5,.55,0,.3,2,14.2,lo=90,fi=.3,fo=1.2)
+for t,g,p in((23.55,.25,.4),(24.35,.18,.2),(25.1,.12,.5)): put('water-drop.mp3',t,g,p,.6,0,1.3)
+put('el-wade.mp3',24.75,1.8,.35,.35); put('el-roar.mp3',27.95,1.25,.2,.45)
+put('riser.mp3',EV['wipe']-3.6,1.1,0,.3,lo=45); put('impact-sub-drop.mp3',EV['wipe']+.1,.4,0,.3); put('el-sip.mp3',EV['sip']-.76,.9,0,.2,lo=150)
 # ---- pads: harmony rises with scale. D minor world -> D major table
 def pad(notes,t0,t1,g,cut,a=2.,r=2.5,wet=.6):
     d=t1-t0+r; t=tt(d); 
