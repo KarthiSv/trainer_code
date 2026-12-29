@@ -92,7 +92,7 @@ export function makeUpdate(w,root){return t=>{
  G.uTime.value=t;G.uD.value=D;G.uT.value.copy(T);g('uTop',l.top);g('uMid',l.mid);g('uBot',l.bot);g('uWTop',l.wt);g('uWBot',l.wb);g('uAir',l.ai);g('uSkyT',l.st);g('uSkyH',l.sh);g('uFogW',l.fw);g('uFogA',l.fa);g('uCaus',D>90?l.ca:0);g('uRim',l.ri);g('uMicro',l.mi);
  G.uWaterY.value=t>35.5?-1e6:(YS-T.y)/D;G.uBroth.value=ss(33.3,34.5,t);
  G.uCam.value.copy(cam);
- const lamp=t>36.4;let kd=V(...l.k),kc=l.kc.slice();
+ const lamp=t>(globalThis.LAMP??36.4);let kd=V(...l.k),kc=l.kc.slice();
  if(lamp){const p=w.table.position.clone().add(w.table.lamp.clone().add(V(0,2,0)).multiplyScalar(CM)).sub(T).multiplyScalar(1/D);kd=p;const h=(78*CM)/D;kc=kc.map(x=>x*h*h);}
  g('uKeyCol',kc);
  /* creatures */
