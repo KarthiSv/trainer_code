@@ -1,0 +1,6 @@
+aala
+out/
+*.ppm
+audio/mix.wav
+__pycache__/
+*.mp4
