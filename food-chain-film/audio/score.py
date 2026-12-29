@@ -1,5 +1,5 @@
-"""Synthesises the whole soundtrack from maths (numpy/scipy). No samples. Usage: score.py out.wav"""
-import numpy as np, sys
+"""Soundtrack: synthesised score, plus recorded sound effects from audio/sfx when they are there (see README). Usage: score.py out.wav"""
+import numpy as np, sys, os, subprocess
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 SR=48000; DUR=46.0; N=int(SR*DUR); rng=np.random.default_rng(4); T=np.arange(N)/SR
@@ -19,6 +19,25 @@ def env(d,a,r): t=tt(d); return np.clip(t/a,0,1)**1.5*np.clip((d-t)/r,0,1)**1.5
 def ss(a,b,x): y=np.clip((x-a)/(b-a),0,1); return y*y*(3-2*y)
 def noise(d): return rng.standard_normal(int(d*SR))
 mf=lambda m:440*2**((m-69)/12)
+# ---- recorded effects: own library + ElevenLabs (el-*). A missing file falls back to the synthesised sound.
+SFX=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx'); has=lambda n: os.path.exists(os.path.join(SFX,n))
+def smp(n,a=0,b=None):
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',os.path.join(SFX,n),'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').astype(float)
+    x=x[int(a*SR):int(b*SR) if b else None].copy(); x/=np.abs(x).max(); k=min(len(x)//4,int(.03*SR)); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); return x
+def put(n,t,g,pan=0,wet=.25,a=0,b=None,lo=35,hi=18000,fi=0,fo=0):
+    if not has(n): return
+    x=bp(smp(n,a,b),lo,hi); q=tt(len(x)/SR+.01)[:len(x)]
+    if fi: x*=np.clip(q/fi,0,1)
+    if fo: x*=np.clip((len(x)/SR-q)/fo,0,1)
+    add(x,t,g,pan,wet)
+kr=.22 if has('el-roar.mp3') else 1; kw=.5 if has('el-wade.mp3') else 1; ks=.35 if has('el-sip.mp3') else 1; ku=.55 if has('riser.mp3') else 1
+put('underwater.mp3',0,.14,-.3,.2,48,64.5,lo=90,fi=1,fo=3); put('underwater.mp3',13.5,.17,.3,.2,6,15.2,lo=90,fi=3,fo=.4)
+put('deepwhoosh.wav',EV['cell']-.97,.10); put('bubbles.mp3',EV['flea']-1.14,.16); put('bubbles.mp3',EV['minnow']-1.14,.30); put('impact-sub-drop.mp3',EV['minnow'],.16)
+put('impact-sub-drop.mp3',EV['strike'],.20,0,.2,0,1.6,fo=1); put('deepwhoosh.wav',EV['breach']-.97,.22)
+put('wind.mp3',22.5,.13,0,.3,2,14.2,lo=90,fi=.3,fo=1.2)
+for t,g,p in((23.55,.05,.4),(24.35,.035,.2),(25.1,.025,.5)): put('water-drop.mp3',t,g,p,.6,0,1.3)
+put('el-wade.mp3',24.75,.34,.35,.35); put('el-roar.mp3',27.95,.50,.2,.45)
+put('riser.mp3',EV['wipe']-3.6,.20,0,.3,lo=45); put('impact-sub-drop.mp3',EV['wipe']+.1,.14,0,.3); put('el-sip.mp3',EV['sip']-.76,.16,0,.2,lo=150)
 # ---- pads: harmony rises with scale. D minor world -> D major table
 def pad(notes,t0,t1,g,cut,a=2.,r=2.5,wet=.6):
     d=t1-t0+r; t=tt(d); 
@@ -86,12 +105,12 @@ def bird(t,f,g,pan):
     for j in range(rng.integers(2,5)): x=tt(.11); add(np.sin(2*np.pi*np.cumsum(f*(1+.18*np.sin(2*np.pi*(9+j)*x)))/SR)*np.sin(np.pi*x/.11)**2,t+j*.15,g,pan,1.)
 for t,f,p in((23.7,3300,.7),(24.6,2700,-.8),(25.4,3600,.4),(26.4,3000,.8)): bird(t,f,.016,p)
 # ---- bear: steps in water, then roar
-for i in range(8): t=25.2+i*.604*.95; splash(t,.05+.022*i,250,5000,.7,.4); x=tt(.4); add(np.sin(2*np.pi*np.cumsum(42+40*np.exp(-x*22))/SR)*np.exp(-x*10),t,.12+.035*i,.2,.2)
+for i in range(8): t=25.2+i*.604*.95; splash(t,(.05+.022*i)*kw,250,5000,.7,.4); x=tt(.4); add(np.sin(2*np.pi*np.cumsum(42+40*np.exp(-x*22))/SR)*np.exp(-x*10),t,.12+.035*i,.2,.2)
 splash(28.35,.36,250,8000,2.,.25)
 d=2.9; x=tt(d); f0=np.interp(x,[0,.35,1.4,d],[68,98,86,52])*(1+.05*lp(rng.standard_normal(len(x)),25)*12); ph=np.cumsum(f0)/SR; saw=2*(ph%1)-1; am=.55+.45*np.sign(np.sin(2*np.pi*np.cumsum(27+6*np.sin(x*5))/SR)); am=lp(am,90)
-src=saw*am+.55*rng.standard_normal(len(x))*(.4+.6*am); ro=1.2*bp(src,230,620)+.8*bp(src,780,1500)+.25*bp(src,2200,3600)+.9*lp(src,190); ro=np.tanh(ro*1.6); add(ro*np.interp(x,[0,.12,.5,1.6,d],[0,.8,1,.65,0]),27.95,.34,.2,.5)
+src=saw*am+.55*rng.standard_normal(len(x))*(.4+.6*am); ro=1.2*bp(src,230,620)+.8*bp(src,780,1500)+.25*bp(src,2200,3600)+.9*lp(src,190); ro=np.tanh(ro*1.6); add(ro*np.interp(x,[0,.12,.5,1.6,d],[0,.8,1,.65,0]),27.95,.34*kr,.2,.5)
 # ---- crane-up: riser, steam wipe
-x=tt(4.); z=x/4; n=noise(4.); add((bp(n,250,1400)*z**2.2+bp(n,1500,7000)*z**4*.8)*(1-ss(.93,1,z)),30.2,.16,-.3,.5); n=noise(4.); add((bp(n,250,1400)*z**2.2+bp(n,1500,7000)*z**4*.8)*(1-ss(.93,1,z)),30.2,.16,.3,.5)
+x=tt(4.); z=x/4; n=noise(4.); add((bp(n,250,1400)*z**2.2+bp(n,1500,7000)*z**4*.8)*(1-ss(.93,1,z)),30.2,.16*ku,-.3,.5); n=noise(4.); add((bp(n,250,1400)*z**2.2+bp(n,1500,7000)*z**4*.8)*(1-ss(.93,1,z)),30.2,.16*ku,.3,.5)
 x=tt(3.2); add(hp(noise(3.2),2500)*np.interp(x,[0,.5,1.1,3.2],[0,1,.4,0]),33.4,.045,.2,.4); add(hp(noise(3.2),3000)*np.interp(x,[0,.6,1.,3.2],[0,1,.4,0]),33.4,.045,-.2,.4)
 # ---- table: simmer, crackle, cutlery, murmur
 for i in range(60): bubble(rng.uniform(35,41),rng.uniform(500,1500),.012,rng.uniform(-.4,.4))
@@ -99,7 +118,7 @@ for i in range(40): t=rng.uniform(37.5,45.8); x=tt(.006); add(hp(noise(.006),250
 def clink(t,f,g,pan):
     x=tt(1.3); y=sum(a*np.sin(2*np.pi*f*r*x)*np.exp(-x*q) for r,a,q in((1,1,5),(2.76,.6,8),(5.4,.35,13),(8.9,.2,20))); add(y*np.clip(x/.0008,0,1),t,g,pan,.5)
 clink(EV['scoop']-.12,1900,.05,-.1); clink(EV['scoop']+.35,2350,.035,-.05); clink(39.2,2900,.018,.7); clink(43.1,2500,.016,-.7); clink(43.35,3100,.012,.6)
-x=tt(.5); add(bp(noise(.5),900,3200)*np.interp(x,[0,.3,.42,.5],[0,1,.7,0])**1.5,EV['sip']+.05,.07,0,.25)   # the sip: same suction gesture as every gulp
+x=tt(.5); add(bp(noise(.5),900,3200)*np.interp(x,[0,.3,.42,.5],[0,1,.7,0])**1.5,EV['sip']+.05,.07*ks,0,.25)   # the sip: same suction gesture as every gulp
 gulp(EV['sip']+.62,190,.10,0)
 def hum(t,f,d,g,pan):
     x=tt(d); ff=f*(1+.05*np.sin(2*np.pi*1.1*x+pan)+.012*np.sin(2*np.pi*5.2*x)); p=np.cumsum(ff)/SR; s=2*(p%1)-1; add((bp(s,240,520)+.35*bp(s,850,1300))*np.sin(np.pi*x/d)**.7,t,g,pan,.35)
