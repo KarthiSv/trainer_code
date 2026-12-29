@@ -1,0 +1,3 @@
+#!/bin/bash
+# sheets.sh name w n t,t,t t,t,t ... : parallel contact sheets out/name_1.jpg ...
+n=$1;w=$2;k=$3;shift 3;i=0;for l in "$@";do i=$((i+1));(timeout 100 node render.mjs --sheet=$l --w=$w --n=$k --cols=${COLS_:-6} --out=out/${n}_$i.jpg 2>&1|grep -E "PAGE|ERR|rror"|head -5)& done;wait
