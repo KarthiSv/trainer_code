@@ -165,6 +165,30 @@ def trumpet(t0,g,pan):
     n=int(1.3*SR);t=np.arange(n)/SR;fr=np.interp(t,[0,.15,.5,1.0,1.3],[330,560,690,640,420])*(1+.02*np.sin(2*np.pi*27*t));ph=2*np.pi*np.cumsum(fr)/SR;x=np.tanh(1.6*sum(np.sin(k*ph)/k**.6 for k in range(1,9)))+.25*bp(rng.standard_normal(n),900,4000);add(X,t0,lp(x,3200)*np.sin(np.pi*t/1.3)**.6,g,pan)
 trumpet(88.6,.05,.3)
 cr=np.maximum(0,np.sin(2*np.pi*4300*T))*(np.sin(2*np.pi*16*T)>0)*(np.sin(2*np.pi*.9*T)>-.3); X[:,0]+=cr*auto([(0,0),(98,0),(104,.02),(107,.015),(108,0)]); X[:,1]+=np.roll(cr,9000)*auto([(0,0),(98,0),(104,.02),(107,.015),(108,0)])  # dusk crickets
+# ---------------- "sfx" mode: no music at all, so the world itself has to fill the silence
+SFX='sfx' in sys.argv
+if SFX:
+    M[:]=0
+    for k in range(13): heart(8.0+k*1.08,.26*np.interp(k,[0,2,9,12],[.5,1,1,.3]))                                  # the heartbeat carries on until the seed coat closes
+    X+=bp(noise2(),45,260)*E([(0,0),(15.5,0),(18,.8),(30,.9),(39,.7),(44,0),(108,0)])*gust[:,None]*.34             # deep earth
+    X+=bp(noise2(),500,1500)*E([(0,0),(18,0),(20,.5),(27,.7),(33,.3),(36,0),(108,0)])*np.abs(lp(rng.standard_normal(N),7))[:,None]*1.6   # water seeping between grains
+    for t0 in rng.uniform(18,40,46):                                                                              # drops and bubbles in soil water
+        n=int(.16*SR);t=np.arange(n)/SR;fr=rng.uniform(380,1100);add(X,t0,np.sin(2*np.pi*(fr*t+fr*2.2*t*t))*np.exp(-t*30)*np.minimum(1,t*400),rng.uniform(.03,.10),rng.uniform(-.8,.8))
+    def creak(t0,d,g,pan,lo=180,hi=900,rate=38):                                                                  # stick-slip: fibre and wood under strain
+        x=np.zeros(int(d*SR));t=0.
+        while t<d-.03:
+            i=int(t*SR);n=int(.02*SR);e=np.sin(np.pi*t/d)**.8;x[i:i+n]+=(rng.standard_normal(n)*np.exp(-np.arange(n)/SR*330)*e)[:len(x)-i];t+=rng.uniform(.5,1.5)/(rate*(.5+e))
+        add(X,t0,bp(x,lo,hi),g,pan)
+    creak(28.4,1.1,1.0,0,300,2200,60);creak(30.6,2.2,.5,-.1,250,1500,45);creak(34.2,2.6,.45,.15,220,1300,40);creak(38.4,1.9,.5,0,250,1600,50)
+    for a,b,c,g in((39.6,43.0,420,.30),):                                                                         # breaking the surface: soil falls away, air opens
+        n=int((b-a)*SR);t=np.linspace(0,1,n);add(X,a,bp(rng.standard_normal(n),250,3200)*np.sin(np.pi*t)**2*t**.5,g,0)
+    for t0 in rng.normal(41.2,.5,60): n=int(.05*SR);add(X,t0,bp(rng.standard_normal(n),500,4200)*np.exp(-np.arange(n)/SR*140),rng.uniform(.06,.24),rng.uniform(-.6,.6))
+    for t0 in np.arange(43.5,49.5,.083): n=int(.012*SR);add(X,t0+rng.uniform(0,.03),bp(rng.standard_normal(n),2200,7000)*np.exp(-np.arange(n)/SR*600),rng.uniform(.02,.06),rng.uniform(-.5,.5))   # ants
+    cic=bp(rng.standard_normal(N),4200,6200)*(.55+.45*np.sin(2*np.pi*46*T))*np.clip(np.sin(2*np.pi*.085*T)+.35,0,1); X+=cic[:,None]*E([(0,0),(44,0),(48,.5),(51,0),(63,0),(66,1),(88,.9),(94,.2),(97,0),(108,0)])*.075   # cicadas
+    for t0,d in((55.2,1.2),(56.9,1.4),(59.4,1.3),(61.3,1.0)): creak(t0,d,.42,rng.uniform(-.3,.3),260,1500,42)       # the sapling bends
+    for t0 in rng.uniform(63.5,78,26): n=int(rng.uniform(.25,.7)*SR);t=np.linspace(0,1,n);add(X,t0,hp(rng.standard_normal(n),2400)*np.sin(np.pi*t)**2*(.6+.4*np.interp(t*9,np.arange(10),rng.random(10))),rng.uniform(.02,.06),rng.uniform(-.8,.8))   # leaves opening
+    for t0,d in((79.2,2.2),(82.8,2.6),(86.9,2.4)): creak(t0,d,.75,rng.uniform(-.3,.3),110,620,24)                  # aerial roots, heavy limbs
+    X+=bp(noise2(),140,620)*E([(0,0),(88.5,0),(91.5,.9),(96,1),(101,.55),(108,.3)])*gust[:,None]*.42               # high air
 # ---------------- hall
 def reverb(x,rt,pre=.02):
     n=int(rt*1.3*SR);t=np.arange(n)/SR;ir=rng.standard_normal((n,2))*np.exp(-6.9*t/rt)[:,None]*(1-np.exp(-t*90))[:,None];ir=hp(lp(ir,4800),180);ir/=np.sqrt((ir**2).sum(0));y=np.stack([fftconvolve(x[:,c],ir[:,c])[:N] for c in(0,1)],1);k=int(pre*SR);return np.concatenate([np.zeros((k,2)),y[:-k]])
@@ -172,20 +196,25 @@ M=M+.42*reverb(M,2.9); X=X+.16*reverb(X,1.8)
 # ---------------- voice
 CUE=dict(cell=1.5,divide=7.6,seed=16.,root=30.,light=40.5,child=48.,wind=55.,shade=64.,elder=78.,many=91.5,end=100.)
 VO='vo'; OUT='mix.wav'
-if 'ta' in sys.argv: import json; VO='vo_ta'; OUT='mix_ta.wav'; CUE=json.load(open(f'{H}/vo_ta/cue.json'))   # Tamil voice
+if 'ta' in sys.argv: import json; VO='vo_ta'; OUT='mix_ta_sfx.wav' if SFX else 'mix_ta.wav'; CUE=json.load(open(f'{H}/vo_ta/cue.json'))   # Tamil voice
 V=np.zeros(N)
 for k,t0 in CUE.items():
     r,x=wavfile.read(f'{H}/{VO}/{k}.wav'); x=x.astype(float)/(32768 if x.dtype==np.int16 else 1); x=x if x.ndim==1 else x[:,0]; x=resample_poly(x,SR//r if SR%r==0 else SR,1 if SR%r==0 else r)
     x=hp(x,75); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.115; i=int(t0*SR); V[i:i+len(x)]+=x[:N-i]
-V=V+.22*bp(V,140,320); pk=lp(np.abs(V),12); V=V/(1+np.maximum(0,pk-.08)*3.); V=np.tanh(V*1.15)/1.05
-vr=reverb(np.stack([V,V],1),1.1); W=np.stack([V,V],1)+.075*vr
+if SFX: pk=lp(np.abs(V),8); V=V/(1+np.maximum(0,pk-.10)*1.5); W=np.stack([V,V],1); W=W+.022*reverb(W,.5)          # close, dry, untouched: a person in the room
+else:
+    V=V+.22*bp(V,140,320); pk=lp(np.abs(V),12); V=V/(1+np.maximum(0,pk-.08)*3.); V=np.tanh(V*1.15)/1.05
+    vr=reverb(np.stack([V,V],1),1.1); W=np.stack([V,V],1)+.075*vr
 env=lp((np.abs(V)>.012).astype(float),2.2,1); duck=np.clip(env*1.6,0,1)[:,None]
 def rms(x): return np.sqrt(np.mean(x**2))
-M*=.075/rms(M); X*=.044/rms(X)
+if SFX:
+    from scipy.ndimage import uniform_filter1d as uf
+    lv=np.sqrt(uf(uf((X**2).mean(1),int(3*SR)),int(1.5*SR))+1e-12); X=X*np.clip((.05/lv)**.7,.2,6)[:,None]; X=X*.05/rms(X)      # keep every scene audible, keep its peaks
+else: M*=.075/rms(M); X*=.044/rms(X)
 mix=W*1.12+M*(1-.50*duck)+X*(1-.45*duck)
 fade=(ss(0,.8,T)*(1-ss(106.4,107.95,T)))[:,None]; mix*=fade
 # limiter
-g=1.35; y=mix*g; e=np.abs(y).max(1); from_=int(.004*SR)
+g=1.35*(1.189 if SFX else 1); y=mix*g; e=np.abs(y).max(1); from_=int(.004*SR)
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 e=uniform_filter1d(maximum_filter1d(e,2*from_+1),from_); y=y*(.84/np.maximum(e,.84))[:,None]; y=np.clip(y,-.89,.89)
 wavfile.write(f'{H}/{OUT}',SR,(y*32767).astype(np.int16))

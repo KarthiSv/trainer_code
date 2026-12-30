@@ -1,5 +1,5 @@
 """Tamil voice: cut the ElevenLabs take into lines, place them on the picture, write matching English captions.
-usage: build_ta.py take.wav   ->  audio/vo_ta/*.wav, captions/ta_en.ass, aalamaram_tamil_en.srt"""
+usage: build_ta.py take.wav [mangai]   ->  audio/vo_ta/*.wav, captions/ta_en.ass, aalamaram_tamil_en.srt"""
 import sys,os,subprocess,json
 H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SP=1.10
 # line: (cue in film, end in take, [(start in take, end, English; *word* = gold italic, | = line break)])
@@ -16,11 +16,15 @@ L=[
 ("many",90.5,[(95.47,99.57,"Rise higher still.|One tree becomes *many,*"),(100.14,103.19,"side by side,|like cells of a *single body.*")]),
 ("end",100.0,[(104.20,106.31,"Nothing was ever *small.*"),(106.93,109.45,"We were only|standing *too close.*")]),
 ]
+# second take (Mangai): natural pace, no speed change
+MG={'cell': [(0, 3.16), (3.78, 4.85), (5.5, 7.84)], 'divide': [(9.65, 11.29), (11.98, 15.26), (15.94, 16.92)], 'seed': [(18.18, 21.01), (21.68, 25.96), (26.63, 29.14)], 'root': [(30.69, 32.7), (33.14, 35.78), (36.4, 39.49)], 'light': [(41.6, 44.06), (44.6, 47.88)], 'child': [(49.24, 51.64), (52.17, 55.15)], 'wind': [(56.26, 57.97), (58.51, 59.93), (60.38, 63.84)], 'shade': [(65.01, 69.31), (69.79, 73.37), (73.92, 77.27)], 'elder': [(78.52, 82.35), (82.93, 86.25), (86.84, 89.66)], 'many': [(90.9, 94.39), (94.83, 97.73)], 'end': [(98.87, 100.64), (101.36, 103.54)]}
 take=sys.argv[1]; ev=[]
+if 'mangai' in sys.argv:
+    SP=1.0; L=[(n,{"divide":9.7,"seed":18.3}.get(n,c),[(*MG[n][i],p[2]) for i,p in enumerate(ph)]) for n,c,ph in L]
 os.makedirs(f"{H}/audio/vo_ta",exist_ok=True)
 for n,cue,ph in L:
     a=max(0,ph[0][0]-.10); b=ph[-1][1]+.40; d=b-a
-    subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a),"-t",str(d),"-i",take,"-af",f"rubberband=tempo={SP}:formant=preserved,afade=t=in:d=0.05,areverse,afade=t=in:d=0.25,areverse","-ac","1","-ar","48000","-c:a","pcm_s16le",f"{H}/audio/vo_ta/{n}.wav"],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",str(a),"-t",str(d),"-i",take,"-af",("volume=11dB," if SP==1 else f"rubberband=tempo={SP}:formant=preserved,")+"afade=t=in:d=0.05,areverse,afade=t=in:d=0.25,areverse","-ac","1","-ar","48000","-c:a","pcm_s16le",f"{H}/audio/vo_ta/{n}.wav"],check=True)
     for s,e,t in ph: ev.append([cue+(s-a)/SP,cue+(e-a)/SP,t])
 json.dump({n:c for n,c,_ in L},open(f"{H}/audio/vo_ta/cue.json","w"))
 for i,x in enumerate(ev):
