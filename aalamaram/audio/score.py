@@ -171,9 +171,11 @@ def reverb(x,rt,pre=.02):
 M=M+.42*reverb(M,2.9); X=X+.16*reverb(X,1.8)
 # ---------------- voice
 CUE=dict(cell=1.5,divide=7.6,seed=16.,root=30.,light=40.5,child=48.,wind=55.,shade=64.,elder=78.,many=91.5,end=100.)
+VO='vo'; OUT='mix.wav'
+if 'ta' in sys.argv: import json; VO='vo_ta'; OUT='mix_ta.wav'; CUE=json.load(open(f'{H}/vo_ta/cue.json'))   # Tamil voice
 V=np.zeros(N)
 for k,t0 in CUE.items():
-    r,x=wavfile.read(f'{H}/vo/{k}.wav'); x=x.astype(float)/(32768 if x.dtype==np.int16 else 1); x=x if x.ndim==1 else x[:,0]; x=resample_poly(x,SR//r if SR%r==0 else SR,1 if SR%r==0 else r)
+    r,x=wavfile.read(f'{H}/{VO}/{k}.wav'); x=x.astype(float)/(32768 if x.dtype==np.int16 else 1); x=x if x.ndim==1 else x[:,0]; x=resample_poly(x,SR//r if SR%r==0 else SR,1 if SR%r==0 else r)
     x=hp(x,75); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.115; i=int(t0*SR); V[i:i+len(x)]+=x[:N-i]
 V=V+.22*bp(V,140,320); pk=lp(np.abs(V),12); V=V/(1+np.maximum(0,pk-.08)*3.); V=np.tanh(V*1.15)/1.05
 vr=reverb(np.stack([V,V],1),1.1); W=np.stack([V,V],1)+.075*vr
@@ -186,7 +188,7 @@ fade=(ss(0,.8,T)*(1-ss(106.4,107.95,T)))[:,None]; mix*=fade
 g=1.35; y=mix*g; e=np.abs(y).max(1); from_=int(.004*SR)
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 e=uniform_filter1d(maximum_filter1d(e,2*from_+1),from_); y=y*(.84/np.maximum(e,.84))[:,None]; y=np.clip(y,-.89,.89)
-wavfile.write(f'{H}/mix.wav',SR,(y*32767).astype(np.int16))
+wavfile.write(f'{H}/{OUT}',SR,(y*32767).astype(np.int16))
 if len(sys.argv)>1:
     for a in range(0,108,4):
         s=slice(a*SR,(a+4)*SR); db=lambda z:round(20*np.log10(rms(z[s])+1e-6),1); print(a,'voice',db(W*1.12*g),'music',db(M*(1-.5*duck)*g),'fx',db(X*(1-.45*duck)*g),'mix',db(y))

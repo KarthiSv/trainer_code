@@ -1,0 +1,100 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: T,Aalamaram Serif,88,&H00F2FAFF,&H00F2FAFF,&H00101418,&H00000000,0,0,0,0,100,100,0.6,0,1,0,0,2,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.78,0:00:04.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}It begins as\N{\i1}almost nothing.{\i0}
+Dialogue: 1,0:00:00.78,0:00:04.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}It begins as\N{\i1}almost nothing.{\i0}
+Dialogue: 2,0:00:00.78,0:00:04.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}It begins as\N{\i1\1c&H8CD8FF&}almost nothing.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:04.72,0:00:06.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}One single {\i1}cell,{\i0}
+Dialogue: 1,0:00:04.72,0:00:06.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}One single {\i1}cell,{\i0}
+Dialogue: 2,0:00:04.72,0:00:06.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}One single {\i1\1c&H8CD8FF&}cell,{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:06.40,0:00:09.92,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}carrying a {\i1}story{\i0}\Nit has not yet read.
+Dialogue: 1,0:00:06.40,0:00:09.92,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}carrying a {\i1}story{\i0}\Nit has not yet read.
+Dialogue: 2,0:00:06.40,0:00:09.92,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}carrying a {\i1\1c&H8CD8FF&}story{\i0\1c&HF2FAFF&}\Nit has not yet read.
+Dialogue: 0,0:00:10.17,0:00:12.54,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}{\i1}You{\i0} began this way, too.
+Dialogue: 1,0:00:10.17,0:00:12.54,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}{\i1}You{\i0} began this way, too.
+Dialogue: 2,0:00:10.17,0:00:12.54,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}{\i1\1c&H8CD8FF&}You{\i0\1c&HF2FAFF&} began this way, too.
+Dialogue: 0,0:00:12.58,0:00:16.27,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}One became two.\NTwo became {\i1}four.{\i0}
+Dialogue: 1,0:00:12.58,0:00:16.27,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}One became two.\NTwo became {\i1}four.{\i0}
+Dialogue: 2,0:00:12.58,0:00:16.27,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}One became two.\NTwo became {\i1\1c&H8CD8FF&}four.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:16.31,0:00:18.21,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}And {\i1}nobody{\i0} was watching.
+Dialogue: 1,0:00:16.31,0:00:18.21,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}And {\i1}nobody{\i0} was watching.
+Dialogue: 2,0:00:16.31,0:00:18.21,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}And {\i1\1c&H8CD8FF&}nobody{\i0\1c&HF2FAFF&} was watching.
+Dialogue: 0,0:00:18.57,0:00:21.90,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}A {\i1}banyan seed{\i0} is no bigger\Nthan a grain of sand.
+Dialogue: 1,0:00:18.57,0:00:21.90,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}A {\i1}banyan seed{\i0} is no bigger\Nthan a grain of sand.
+Dialogue: 2,0:00:18.57,0:00:21.90,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}A {\i1\1c&H8CD8FF&}banyan seed{\i0\1c&HF2FAFF&} is no bigger\Nthan a grain of sand.
+Dialogue: 0,0:00:21.94,0:00:26.56,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}It lies in the red soil of {\i1}Tamil Nadu,{\i0}\Namong lives too small to see.
+Dialogue: 1,0:00:21.94,0:00:26.56,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}It lies in the red soil of {\i1}Tamil Nadu,{\i0}\Namong lives too small to see.
+Dialogue: 2,0:00:21.94,0:00:26.56,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}It lies in the red soil of {\i1\1c&H8CD8FF&}Tamil Nadu,{\i0\1c&HF2FAFF&}\Namong lives too small to see.
+Dialogue: 0,0:00:26.60,0:00:29.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Like a child not yet born,\Nit {\i1}waits.{\i0}
+Dialogue: 1,0:00:26.60,0:00:29.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Like a child not yet born,\Nit {\i1}waits.{\i0}
+Dialogue: 2,0:00:26.60,0:00:29.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Like a child not yet born,\Nit {\i1\1c&H8CD8FF&}waits.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:29.97,0:00:32.33,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Its first act is\Nnot to rise.
+Dialogue: 1,0:00:29.97,0:00:32.33,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Its first act is\Nnot to rise.
+Dialogue: 2,0:00:29.97,0:00:32.33,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Its first act is\Nnot to rise.
+Dialogue: 0,0:00:32.37,0:00:35.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}It is to {\i1}hold on.{\i0}\NBefore the leaf, the root.
+Dialogue: 1,0:00:32.37,0:00:35.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}It is to {\i1}hold on.{\i0}\NBefore the leaf, the root.
+Dialogue: 2,0:00:32.37,0:00:35.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}It is to {\i1\1c&H8CD8FF&}hold on.{\i0\1c&HF2FAFF&}\NBefore the leaf, the root.
+Dialogue: 0,0:00:35.61,0:00:39.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}As we all need a {\i1}hand,{\i0}\Nbefore we can stand.
+Dialogue: 1,0:00:35.61,0:00:39.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}As we all need a {\i1}hand,{\i0}\Nbefore we can stand.
+Dialogue: 2,0:00:35.61,0:00:39.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}As we all need a {\i1\1c&H8CD8FF&}hand,{\i0\1c&HF2FAFF&}\Nbefore we can stand.
+Dialogue: 0,0:00:40.27,0:00:43.28,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}And then, {\i1}light.{\i0}\NA first breath.
+Dialogue: 1,0:00:40.27,0:00:43.28,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}And then, {\i1}light.{\i0}\NA first breath.
+Dialogue: 2,0:00:40.27,0:00:43.28,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}And then, {\i1\1c&H8CD8FF&}light.{\i0\1c&HF2FAFF&}\NA first breath.
+Dialogue: 0,0:00:43.32,0:00:47.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Two small leaves,\Nunsteady as {\i1}first steps.{\i0}
+Dialogue: 1,0:00:43.32,0:00:47.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Two small leaves,\Nunsteady as {\i1}first steps.{\i0}
+Dialogue: 2,0:00:43.32,0:00:47.51,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Two small leaves,\Nunsteady as {\i1\1c&H8CD8FF&}first steps.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:47.97,0:00:50.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}{\i1}Childhood{\i0}\Nis all searching.
+Dialogue: 1,0:00:47.97,0:00:50.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}{\i1}Childhood{\i0}\Nis all searching.
+Dialogue: 2,0:00:47.97,0:00:50.57,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}{\i1\1c&H8CD8FF&}Childhood{\i0\1c&HF2FAFF&}\Nis all searching.
+Dialogue: 0,0:00:50.61,0:00:54.48,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Every new leaf turns\Ntoward the {\i1}light.{\i0}
+Dialogue: 1,0:00:50.61,0:00:54.48,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Every new leaf turns\Ntoward the {\i1}light.{\i0}
+Dialogue: 2,0:00:50.61,0:00:54.48,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Every new leaf turns\Ntoward the {\i1\1c&H8CD8FF&}light.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:54.97,0:00:57.17,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Then come\Nthe years of {\i1}wind.{\i0}
+Dialogue: 1,0:00:54.97,0:00:57.17,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Then come\Nthe years of {\i1}wind.{\i0}
+Dialogue: 2,0:00:54.97,0:00:57.17,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Then come\Nthe years of {\i1\1c&H8CD8FF&}wind.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:00:57.21,0:00:59.10,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Everything bends you.
+Dialogue: 1,0:00:57.21,0:00:59.10,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Everything bends you.
+Dialogue: 2,0:00:57.21,0:00:59.10,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Everything bends you.
+Dialogue: 0,0:00:59.14,0:01:03.47,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}But what bends, and still stands,\Ngrows {\i1}strong.{\i0}
+Dialogue: 1,0:00:59.14,0:01:03.47,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}But what bends, and still stands,\Ngrows {\i1}strong.{\i0}
+Dialogue: 2,0:00:59.14,0:01:03.47,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}But what bends, and still stands,\Ngrows {\i1\1c&H8CD8FF&}strong.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:03.97,0:01:08.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}One day, without knowing it,\Nyou have {\i1}shade{\i0} to give.
+Dialogue: 1,0:01:03.97,0:01:08.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}One day, without knowing it,\Nyou have {\i1}shade{\i0} to give.
+Dialogue: 2,0:01:03.97,0:01:08.89,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}One day, without knowing it,\Nyou have {\i1\1c&H8CD8FF&}shade{\i0\1c&HF2FAFF&} to give.
+Dialogue: 0,0:01:08.93,0:01:13.29,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}A bird finds a branch.\NThe deer find rest.
+Dialogue: 1,0:01:08.93,0:01:13.29,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}A bird finds a branch.\NThe deer find rest.
+Dialogue: 2,0:01:08.93,0:01:13.29,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}A bird finds a branch.\NThe deer find rest.
+Dialogue: 0,0:01:13.33,0:01:17.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Even the tiger is fed, in the end,\Nby a {\i1}leaf.{\i0}
+Dialogue: 1,0:01:13.33,0:01:17.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Even the tiger is fed, in the end,\Nby a {\i1}leaf.{\i0}
+Dialogue: 2,0:01:13.33,0:01:17.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Even the tiger is fed, in the end,\Nby a {\i1\1c&H8CD8FF&}leaf.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:17.97,0:01:21.93,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}When its branches grow heavy,\Nthe banyan lets down {\i1}roots.{\i0}
+Dialogue: 1,0:01:17.97,0:01:21.93,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}When its branches grow heavy,\Nthe banyan lets down {\i1}roots.{\i0}
+Dialogue: 2,0:01:17.97,0:01:21.93,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}When its branches grow heavy,\Nthe banyan lets down {\i1\1c&H8CD8FF&}roots.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:21.97,0:01:25.82,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Those roots become pillars.\N{\i1}So do we.{\i0}
+Dialogue: 1,0:01:21.97,0:01:25.82,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Those roots become pillars.\N{\i1}So do we.{\i0}
+Dialogue: 2,0:01:21.97,0:01:25.82,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Those roots become pillars.\N{\i1\1c&H8CD8FF&}So do we.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:25.86,0:01:29.55,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}In old age, we are held up\Nby {\i1}the ones we raised.{\i0}
+Dialogue: 1,0:01:25.86,0:01:29.55,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}In old age, we are held up\Nby {\i1}the ones we raised.{\i0}
+Dialogue: 2,0:01:25.86,0:01:29.55,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}In old age, we are held up\Nby {\i1\1c&H8CD8FF&}the ones we raised.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:30.47,0:01:34.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Rise higher still.\NOne tree becomes {\i1}many,{\i0}
+Dialogue: 1,0:01:30.47,0:01:34.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Rise higher still.\NOne tree becomes {\i1}many,{\i0}
+Dialogue: 2,0:01:30.47,0:01:34.68,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Rise higher still.\NOne tree becomes {\i1\1c&H8CD8FF&}many,{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:34.72,0:01:38.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}side by side,\Nlike cells of a {\i1}single body.{\i0}
+Dialogue: 1,0:01:34.72,0:01:38.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}side by side,\Nlike cells of a {\i1}single body.{\i0}
+Dialogue: 2,0:01:34.72,0:01:38.36,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}side by side,\Nlike cells of a {\i1\1c&H8CD8FF&}single body.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:39.97,0:01:42.41,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}Nothing was ever {\i1}small.{\i0}
+Dialogue: 1,0:01:39.97,0:01:42.41,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}Nothing was ever {\i1}small.{\i0}
+Dialogue: 2,0:01:39.97,0:01:42.41,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}Nothing was ever {\i1\1c&H8CD8FF&}small.{\i0\1c&HF2FAFF&}
+Dialogue: 0,0:01:42.45,0:01:45.61,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord34\blur38\3c&H06080A&\3a&H30&\1a&HFF&}We were only\Nstanding {\i1}too close.{\i0}
+Dialogue: 1,0:01:42.45,0:01:45.61,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord3\blur3\3c&H06080A&\3a&H18&}We were only\Nstanding {\i1}too close.{\i0}
+Dialogue: 2,0:01:42.45,0:01:45.61,T,,0,0,0,,{\an2\move(525,1246,525,1236,0,600)\fad(420,320)\bord0\blur0.4}We were only\Nstanding {\i1\1c&H8CD8FF&}too close.{\i0\1c&HF2FAFF&}
